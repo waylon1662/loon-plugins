@@ -12,3 +12,12 @@ DOMAIN-SUFFIX,tpns.tencent.com,DIRECT
 DOMAIN,aedns.weixin.qq.com,DIRECT
 DOMAIN,dns.weixin.qq.com.cn,DIRECT
 DOMAIN,dns.weixin.qq.com,DIRECT
+# intranet direct (exclude 10.7 loopback)
+IP-CIDR,10.128.0.0/9,DIRECT,no-resolve
+IP-CIDR,10.64.0.0/10,DIRECT,no-resolve
+IP-CIDR,10.32.0.0/11,DIRECT,no-resolve
+IP-CIDR,10.16.0.0/12,DIRECT,no-resolve
+IP-CIDR,10.8.0.0/13,DIRECT,no-resolve
+IP-CIDR,10.0.0.0/14,DIRECT,no-resolve
+IP-CIDR,10.4.0.0/15,DIRECT,no-resolve
+IP-CIDR,10.6.0.0/16,DIRECT,no-resolve
