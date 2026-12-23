@@ -1,21 +1,15 @@
-const probes=["http://www.ctrip.com/","http://aurorlab.com/"];
-const key="captive-portal-last";
-function notify(url){
-  const now=Date.now(); const last=parseInt($persistentStore.read(key)||"0");
-  if(now-last<120000){$done();return;}
-  $persistentStore.write(String(now),key);
-  $notification.post("当前 WiFi 需要验证","点击通知前往验证",url,url);
-  $done();
-}
-function tryProbe(i){
-  if(i>=probes.length){$done();return;}
-  $httpClient.get({url:probes[i],timeout:10000,node:"DIRECT","auto-redirect":false},function(err,resp,data){
-    if(!err&&resp){
-      const loc=(resp.headers&&(resp.headers.Location||resp.headers.location))||"";
-      if(loc && loc.indexOf("ctrip.com")===-1 && loc.indexOf("aurorlab.com")===-1){ notify(loc); return; }
-      if(resp.status>=200&&resp.status<400){$done();return;}
+const DEBUG=true;
+console.log("portal: start");
+setTimeout(()=>{
+  $httpClient.get({url:"http://connect.rom.miui.com/generate_204",node:"DIRECT","auto-redirect":false,"auto-cookie":false,timeout:5000},function(err,res,body){
+    const status=res&&res.status; const h=(res&&res.headers)||{}; const loc=h.Location||h.location;
+    const info="err="+err+" status="+status+" loc="+loc;
+    console.log(info+" body="+String(body||"").slice(0,200));
+    if(err||status!==204){
+      $notification.post("当前 WiFi 需要验证",err?"探测失败，疑似需要验证":"","点击打开验证页",{openUrl:loc||"http://neverssl.com"});
+    }else if(DEBUG){
+      $notification.post("探针调试","",info);
     }
-    tryProbe(i+1);
+    $done();
   });
-}
-tryProbe(0);
+},3000);
