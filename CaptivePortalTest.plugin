@@ -1,5 +1,0 @@
-#!name = WiFi 验证页提醒·触发测试
-#!desc = 最小测试：切网就无条件弹通知，不探针。用来区分触发问题还是探针问题
-#!loon_version = 3.5.1(983)
-[Script]
-network-changed then script("https://raw.githubusercontent.com/waylon1662/loon-plugins/main/captive-portal-test.js") with tag="WiFi验证页提醒触发测试", timeout=15, debug=true
