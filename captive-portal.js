@@ -1,15 +1,16 @@
-const DEBUG=true;
-console.log("portal: start");
+const urls=["http://www.ctrip.com/","http://www.baidu.com/","http://neverssl.com/","http://aurorlab.com/","http://example.com/","http://www.qq.com/"];
+console.log("multi-probe start");
 setTimeout(()=>{
-  $httpClient.get({url:"http://connect.rom.miui.com/generate_204",node:"DIRECT","auto-redirect":false,"auto-cookie":false,timeout:5000},function(err,res,body){
-    const status=res&&res.status; const h=(res&&res.headers)||{}; const loc=h.Location||h.location;
-    const info="err="+err+" status="+status+" loc="+loc;
-    console.log(info+" body="+String(body||"").slice(0,200));
-    if(err||status!==204){
-      $notification.post("当前 WiFi 需要验证",err?"探测失败，疑似需要验证":"","点击打开验证页",{openUrl:loc||"http://neverssl.com"});
-    }else if(DEBUG){
-      $notification.post("探针调试","",info);
-    }
-    $done();
+  let done=0; const out=[];
+  urls.forEach((u,i)=>{
+    $httpClient.get({url:u,node:"DIRECT","auto-redirect":false,"auto-cookie":false,timeout:8000},function(err,res,body){
+      const h=(res&&res.headers)||{}; const loc=h.Location||h.location||"";
+      const line=u.replace("http://","")+" err="+(err?"Y":"N")+" status="+(res&&res.status)+" loc="+loc.slice(0,80);
+      out[i]=line; console.log(line+" body="+String(body||"").slice(0,120));
+      if(++done===urls.length){
+        $notification.post("多探针诊断","",out.join("\n"));
+        $done();
+      }
+    });
   });
-},3000);
+},2000);
