@@ -1,0 +1,9 @@
+#!name = WiFi 验证页提醒
+#!desc = 连上需要认证的 WiFi 时弹通知，点通知直接进验证页（公司网/商铺通用）
+#!icon = https://raw.githubusercontent.com/waylon1662/loon-plugins/main/captive-portal-icon.png
+#!loon_version = 3.5.1(983)
+[Rule]
+DOMAIN,connect.rom.miui.com,DIRECT
+DOMAIN,captive.apple.com,DIRECT
+[Script]
+network-changed then script("https://raw.githubusercontent.com/waylon1662/loon-plugins/main/captive-portal-v4.js") with tag="WiFi验证页提醒v4", timeout=30
