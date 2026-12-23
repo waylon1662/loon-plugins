@@ -1,13 +1,4 @@
 # Carter local rules (public subset)
-DOMAIN-SUFFIX,mobaiemby.site,影视
-DOMAIN,meta-ai-realtime.facebook.com,AI 实时对话
-DOMAIN,edge-stun.facebook.com,AI 实时对话
-DOMAIN-KEYWORD,krak,Kraken
-DOMAIN-SUFFIX,sardine.ai,Kraken
-DOMAIN-SUFFIX,nsureapi.com,Kraken
-DOMAIN-KEYWORD,kraken,Kraken
-DOMAIN-SUFFIX,u.expo.dev,Kraken
-DOMAIN-SUFFIX,hatch.metaaivm.com,人工智能
 DOMAIN-SUFFIX,tpns.tencent.com,DIRECT
 DOMAIN,aedns.weixin.qq.com,DIRECT
 DOMAIN,dns.weixin.qq.com.cn,DIRECT
