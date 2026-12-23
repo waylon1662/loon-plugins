@@ -1,4 +1,4 @@
-const probes=["http://aurorlab.com/","http://neverssl.com/","http://www.baidu.com/"];
+const probes=["http://www.ctrip.com/","http://aurorlab.com/"];
 const key="captive-portal-last";
 function notify(url){
   const now=Date.now(); const last=parseInt($persistentStore.read(key)||"0");
@@ -9,10 +9,10 @@ function notify(url){
 }
 function tryProbe(i){
   if(i>=probes.length){$done();return;}
-  $httpClient.get({url:probes[i],timeout:4000,node:"DIRECT","auto-redirect":false},function(err,resp,data){
+  $httpClient.get({url:probes[i],timeout:10000,node:"DIRECT","auto-redirect":false},function(err,resp,data){
     if(!err&&resp){
       const loc=(resp.headers&&(resp.headers.Location||resp.headers.location))||"";
-      if(loc && probes.every(p=>loc.indexOf(new URL(p).hostname)===-1) && loc.indexOf("baidu.com")===-1){ notify(loc); return; }
+      if(loc && loc.indexOf("ctrip.com")===-1 && loc.indexOf("aurorlab.com")===-1){ notify(loc); return; }
       if(resp.status>=200&&resp.status<400){$done();return;}
     }
     tryProbe(i+1);
