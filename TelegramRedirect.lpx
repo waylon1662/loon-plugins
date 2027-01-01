@@ -1,7 +1,6 @@
 #!name=Telegram（个人修改版）
-#!desc=基于可莉，修复 t.me 链接查询参数，支持多客户端选择
+#!desc=v2 放宽 4 字符用户名，支持帖子/私有频道/旧邀请/贴纸链接
 #!author=Waylon
-#!icon=https://telegram.org/img/t_logo.png
 #!loon_version=3.5.1(998)
 
 [Argument]
@@ -11,8 +10,8 @@ app = select,"sg","tg","turrit","ime","ng","lingo",tag=客户端
 hostname = %APPEND% *.me
 
 [Rewrite]
-# 公开用户名链接：兼容可选尾斜杠和查询参数（如 ?ref=xxx）
-request if ${url} ~= /^https:\/\/t\.me\/([A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9])\/?(?:\?.*)?$/ as item then redirect(307, "${app}://resolve?domain=${item.1}")
-
-# 私有邀请链接
-request if ${url} ~= /^https:\/\/t\.me\/\+([A-Za-z0-9_-]+)\/?(?:\?.*)?$/ as item then redirect(307, "${app}://join?invite=${item.1}")
+request if ${url} ~= /^https:\/\/(?:t|telegram)\.me\/([A-Za-z][A-Za-z0-9_]{2,30}[A-Za-z0-9])\/(\d+)\/?(?:\?.*)?$/ as item then redirect(307, "${app}://resolve?domain=${item.1}&post=${item.2}")
+request if ${url} ~= /^https:\/\/(?:t|telegram)\.me\/c\/(\d+)\/(\d+)\/?(?:\?.*)?$/ as item then redirect(307, "${app}://privatepost?channel=${item.1}&post=${item.2}")
+request if ${url} ~= /^https:\/\/(?:t|telegram)\.me\/(?:\+|joinchat\/)([A-Za-z0-9_-]+)\/?(?:\?.*)?$/ as item then redirect(307, "${app}://join?invite=${item.1}")
+request if ${url} ~= /^https:\/\/(?:t|telegram)\.me\/addstickers\/([A-Za-z0-9_]+)\/?(?:\?.*)?$/ as item then redirect(307, "${app}://addstickers?set=${item.1}")
+request if ${url} ~= /^https:\/\/(?:t|telegram)\.me\/(?:s\/)?([A-Za-z][A-Za-z0-9_]{2,30}[A-Za-z0-9])\/?(?:\?.*)?$/ as item then redirect(307, "${app}://resolve?domain=${item.1}")
