@@ -1,7 +1,7 @@
 #!name=Telegram（个人修改版）
 #!desc=v2 放宽 4 字符用户名，支持帖子/私有频道/旧邀请/贴纸链接
 #!author=Waylon
-#!icon=https://telegram.org/img/t_logo.png
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
 #!loon_version=3.5.1(998)
 
 [Argument]
